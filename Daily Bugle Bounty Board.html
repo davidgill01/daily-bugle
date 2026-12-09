@@ -55,7 +55,7 @@
     (function() {
       try {
         var saved = localStorage.getItem('gill_daily_bugle_hero_theme');
-        if (saved === 'gwen' || saved === 'miles' || saved === 'peter') {
+        if (saved === 'gwen' || saved === 'miles' || saved === 'prowler' || saved === 'peter') {
           document.documentElement.dataset.theme = saved;
         } else {
           document.documentElement.dataset.theme = 'peter';
@@ -79,9 +79,10 @@
 
     /* ============================================================
        SPIDER-VERSE HERO COLOR SCHEMES
-       1. peter (default): Peter Parker — Classic Red & Royal Blue
-       2. gwen:            Gwen Stacy   — Ghost-Spider White, Hot Pink & Teal
-       3. miles:           Miles Morales — Brooklyn Obsidian, Crimson & Venom Gold
+       1. peter (default): Peter Parker  — Classic Red & Royal Blue
+       2. gwen:            Gwen Stacy    — Ghost-Spider White, Hot Pink & Teal
+       3. miles:           Miles Morales — Brooklyn Suit Red, White & Black
+       4. prowler:         Miles Prowler — Earth-42 Black, Neon Purple/Pink & White
        ============================================================ */
     :root,
     html[data-theme="peter"] {
@@ -214,20 +215,20 @@
     }
 
     html[data-theme="miles"] {
-      /* Surfaces (Brooklyn Obsidian Carbon Black) */
-      --c-surface-50: 250 250 250;
-      --c-surface-100: 244 244 245;
-      --c-surface-200: 228 228 231;
-      --c-surface-300: 212 212 216;
-      --c-surface-400: 161 161 170;
-      --c-surface-500: 113 113 122;
+      /* Surfaces (Brooklyn Obsidian Carbon Black & Crisp White Text) */
+      --c-surface-50: 255 255 255;
+      --c-surface-100: 248 250 252;
+      --c-surface-200: 235 235 240;
+      --c-surface-300: 218 218 224;
+      --c-surface-400: 168 168 178;
+      --c-surface-500: 118 118 128;
       --c-surface-600: 82 82 91;
       --c-surface-700: 63 63 70;
       --c-surface-800: 32 32 38;
-      --c-surface-900: 18 18 22;
-      --c-surface-950: 8 8 11;
+      --c-surface-900: 16 16 20;
+      --c-surface-950: 7 7 9;
 
-      /* Primary Accent (Brooklyn Graffiti Crimson Red) */
+      /* Primary Accent (Brooklyn Suit Crimson Red) */
       --c-primary-50: 254 242 242;
       --c-primary-100: 254 226 226;
       --c-primary-200: 254 202 202;
@@ -240,37 +241,100 @@
       --c-primary-900: 127 29 29;
       --c-primary-950: 69 10 10;
 
-      /* Secondary Gradient Companion (Venom-Strike Flame Orange) */
-      --c-primary-alt-400: 251 146 60;
-      --c-primary-alt-500: 249 115 22;
-      --c-primary-alt-600: 234 88 12;
-      --c-primary-alt-700: 194 65 12;
+      /* Secondary Gradient Companion (Deep Crimson Red — No Yellow/Orange) */
+      --c-primary-alt-400: 252 165 165;
+      --c-primary-alt-500: 220 38 38;
+      --c-primary-alt-600: 185 28 28;
+      --c-primary-alt-700: 153 27 27;
 
-      /* Page & Hero Chrome Tokens */
+      /* Page & Hero Chrome Tokens (Red, White & Black) */
       --theme-body-bg: #070709;
       --theme-dot-color: #2f1216;
       --theme-accent-color: #ef4444;
       --theme-scrollbar-thumb: #dc2626;
       --theme-scrollbar-track: #070709;
       --theme-selection-bg: #dc2626;
-      --theme-focus-ring: #facc15;
+      --theme-focus-ring: #ffffff;
 
       --theme-header-border: #dc2626;
-      --theme-web-bg: linear-gradient(135deg, #18181b 0%, #27272a 48%, #dc2626 100%);
-      --theme-web-border: #ef4444;
-      --theme-web-shadow: 0 6px 20px rgba(220, 38, 38, 0.45), 0 0 0 1px rgba(250, 204, 21, 0.25);
+      --theme-web-bg: linear-gradient(135deg, #09090b 0%, #18181b 46%, #dc2626 100%);
+      --theme-web-border: #ffffff;
+      --theme-web-shadow: 0 6px 20px rgba(220, 38, 38, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.3);
       --theme-web-icon-filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.85));
 
       --theme-title-1: #ef4444;
-      --theme-title-2: #facc15;
-      --theme-target-frame: #facc15;
+      --theme-title-2: #ffffff;
+      --theme-target-frame: #ffffff;
       --theme-target-ribbon-bg: #dc2626;
       --theme-target-ribbon-text: #ffffff;
-      --theme-saving-label: #facc15;
-      --theme-pin-accent: #facc15;
-      --theme-progress-bg: linear-gradient(90deg, #991b1b 0%, #ef4444 60%, #facc15 100%);
-      --theme-glow-a: rgba(220, 38, 38, 0.45);
-      --theme-glow-b: rgba(250, 204, 21, 0.42);
+      --theme-saving-label: #f8fafc;
+      --theme-pin-accent: #ef4444;
+      --theme-progress-bg: linear-gradient(90deg, #991b1b 0%, #ef4444 62%, #ffffff 100%);
+      --theme-glow-a: rgba(220, 38, 38, 0.48);
+      --theme-glow-b: rgba(255, 255, 255, 0.32);
+
+      accent-color: var(--theme-accent-color);
+      scrollbar-color: var(--theme-scrollbar-thumb) var(--theme-scrollbar-track);
+    }
+
+    html[data-theme="prowler"] {
+      /* Surfaces (Earth-42 Pitch Black & Midnight Violet) */
+      --c-surface-50: 250 245 255;
+      --c-surface-100: 245 243 255;
+      --c-surface-200: 233 213 255;
+      --c-surface-300: 216 180 254;
+      --c-surface-400: 180 156 210;
+      --c-surface-500: 134 110 166;
+      --c-surface-600: 94 74 124;
+      --c-surface-700: 67 48 94;
+      --c-surface-800: 38 25 58;
+      --c-surface-900: 18 11 29;
+      --c-surface-950: 8 5 14;
+
+      /* Primary Accent (Neon Prowler Purple) */
+      --c-primary-50: 250 245 255;
+      --c-primary-100: 243 232 255;
+      --c-primary-200: 233 213 255;
+      --c-primary-300: 216 180 254;
+      --c-primary-400: 192 132 252;
+      --c-primary-500: 168 85 247;
+      --c-primary-600: 147 51 234;
+      --c-primary-700: 126 34 206;
+      --c-primary-800: 107 33 168;
+      --c-primary-900: 88 28 135;
+      --c-primary-950: 46 16 74;
+
+      /* Secondary Gradient Companion (Electric Neon Pink / Magenta) */
+      --c-primary-alt-400: 244 114 182;
+      --c-primary-alt-500: 236 72 153;
+      --c-primary-alt-600: 219 39 119;
+      --c-primary-alt-700: 190 24 93;
+
+      /* Page & Hero Chrome Tokens (Black, Neon Purple/Pink & White) */
+      --theme-body-bg: #07040c;
+      --theme-dot-color: #2c1545;
+      --theme-accent-color: #c084fc;
+      --theme-scrollbar-thumb: #9333ea;
+      --theme-scrollbar-track: #07040c;
+      --theme-selection-bg: #db2777;
+      --theme-focus-ring: #ff2e97;
+
+      --theme-header-border: #ff1e8a;
+      --theme-web-bg: linear-gradient(135deg, #090510 0%, #581c87 50%, #ff1e8a 100%);
+      --theme-web-border: #ff4da6;
+      --theme-web-shadow: 0 6px 22px rgba(255, 30, 138, 0.45), 0 0 0 1px rgba(192, 132, 252, 0.4);
+      --theme-web-icon-filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
+
+      --theme-title-1: #ff2e97;
+      --theme-title-2: #ffffff;
+      --theme-target-frame: #ff2e97;
+      --theme-target-ribbon-bg: #9333ea;
+      --theme-target-ribbon-text: #ffffff;
+      --theme-saving-label: #f472b6;
+      --theme-pin-accent: #ff2e97;
+      --theme-progress-bg: linear-gradient(90deg, #7e22ce 0%, #ff1e8a 62%, #ffffff 100%);
+      --theme-glow-a: rgba(147, 51, 234, 0.48);
+      --theme-glow-b: rgba(255, 30, 138, 0.46);
 
       accent-color: var(--theme-accent-color);
       scrollbar-color: var(--theme-scrollbar-thumb) var(--theme-scrollbar-track);
@@ -587,7 +651,7 @@
   <!-- TOP HEADER -->
   <header class="theme-header bg-slate-900/95 border-b-4 sticky top-0 z-40 backdrop-blur-md px-3 sm:px-4 py-3 flex justify-between items-center shadow-2xl" style="padding-top: max(0.75rem, env(safe-area-inset-top, 0px));">
     <div class="flex items-center gap-2.5 sm:gap-3">
-      <button id="themeToggleBtn" type="button" onclick="cycleHeroTheme()" aria-label="Switch Spider-Verse theme (Current: Peter Parker)" title="Tap to switch color scheme: Peter Parker → Gwen Stacy → Miles Morales" class="theme-web-btn w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-white text-xl font-black font-comic flex-shrink-0">
+      <button id="themeToggleBtn" type="button" onclick="cycleHeroTheme()" aria-label="Switch Spider-Verse theme (Current: Peter Parker)" title="Tap to switch color scheme: Peter Parker → Gwen Stacy → Miles Morales → Miles Prowler" class="theme-web-btn w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-white text-xl font-black font-comic flex-shrink-0">
         <span aria-hidden="true" class="theme-web-icon">🕸️</span>
       </button>
       <div>
@@ -603,7 +667,7 @@
           </button>
 
           <!-- ACTIVE SPIDER-VERSE THEME PILL -->
-          <button id="themeBadgeBtn" type="button" onclick="cycleHeroTheme()" class="hidden sm:flex text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-800/90 hover:bg-slate-700 text-blue-300 hover:text-white border border-slate-700 items-center gap-1 shadow-sm active:scale-95 transition whitespace-nowrap" title="Tap the spider web or this badge to toggle Peter Parker, Gwen Stacy, and Miles Morales themes">
+          <button id="themeBadgeBtn" type="button" onclick="cycleHeroTheme()" class="hidden sm:flex text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-800/90 hover:bg-slate-700 text-blue-300 hover:text-white border border-slate-700 items-center gap-1 shadow-sm active:scale-95 transition whitespace-nowrap" title="Tap the spider web or this badge to toggle Peter Parker, Gwen Stacy, Miles Morales, and Miles Prowler themes">
             <span id="themeBadgeIcon" aria-hidden="true">🕷️</span>
             <span id="themeBadgeText">Peter Parker</span>
           </button>
@@ -5188,9 +5252,9 @@
       transition.finished.finally(routeHeadingFocus);
     }
 
-    // SPIDER-VERSE HERO COLOR SCHEME TOGGLE (PETER PARKER / GWEN STACY / MILES MORALES)
+    // SPIDER-VERSE HERO COLOR SCHEME TOGGLE (PETER PARKER / GWEN STACY / MILES MORALES / MILES PROWLER)
     var HERO_THEME_STORAGE_KEY = 'gill_daily_bugle_hero_theme';
-    var HERO_THEME_ORDER = ['peter', 'gwen', 'miles'];
+    var HERO_THEME_ORDER = ['peter', 'gwen', 'miles', 'prowler'];
     var HERO_THEMES = {
       peter: {
         id: 'peter',
@@ -5211,10 +5275,18 @@
       miles: {
         id: 'miles',
         name: 'Miles Morales',
-        subtitle: 'Brooklyn Suit • Black, Crimson & Venom Gold',
+        subtitle: 'Brooklyn Suit • Red, White & Black',
         icon: '⚡',
-        swatches: ['#18181b', '#dc2626', '#facc15'],
-        confetti: ['#ef4444', '#facc15', '#18181b', '#ffffff', '#dc2626']
+        swatches: ['#dc2626', '#ffffff', '#09090b'],
+        confetti: ['#ef4444', '#ffffff', '#dc2626', '#18181b', '#f4f4f5']
+      },
+      prowler: {
+        id: 'prowler',
+        name: 'Miles Prowler',
+        subtitle: 'Earth-42 Prowler • Black, Neon Purple/Pink & White',
+        icon: '🐾',
+        swatches: ['#090510', '#a855f7', '#ff1e8a', '#ffffff'],
+        confetti: ['#ff1e8a', '#a855f7', '#ffffff', '#e879f9', '#090510']
       }
     };
     var currentHeroTheme = (function() {
