@@ -278,31 +278,31 @@
     }
 
     html[data-theme="prowler"] {
-      /* Surfaces (Earth-42 Pitch Black & Midnight Violet) */
+      /* Surfaces (Earth-42 Pitch Black & Deep Void Purple) */
       --c-surface-50: 250 245 255;
       --c-surface-100: 245 243 255;
       --c-surface-200: 233 213 255;
       --c-surface-300: 216 180 254;
-      --c-surface-400: 180 156 210;
-      --c-surface-500: 134 110 166;
-      --c-surface-600: 94 74 124;
-      --c-surface-700: 67 48 94;
-      --c-surface-800: 38 25 58;
-      --c-surface-900: 18 11 29;
-      --c-surface-950: 8 5 14;
+      --c-surface-400: 175 150 206;
+      --c-surface-500: 126 102 158;
+      --c-surface-600: 84 64 114;
+      --c-surface-700: 58 38 86;
+      --c-surface-800: 32 19 52;
+      --c-surface-900: 15 8 26;
+      --c-surface-950: 6 3 12;
 
-      /* Primary Accent (Neon Prowler Purple) */
+      /* Primary Accent (Dark Earth-42 Prowler Purple) */
       --c-primary-50: 250 245 255;
       --c-primary-100: 243 232 255;
       --c-primary-200: 233 213 255;
-      --c-primary-300: 216 180 254;
-      --c-primary-400: 192 132 252;
-      --c-primary-500: 168 85 247;
-      --c-primary-600: 147 51 234;
-      --c-primary-700: 126 34 206;
-      --c-primary-800: 107 33 168;
-      --c-primary-900: 88 28 135;
-      --c-primary-950: 46 16 74;
+      --c-primary-300: 196 148 252;
+      --c-primary-400: 168 85 247;
+      --c-primary-500: 126 34 206;
+      --c-primary-600: 107 33 168;
+      --c-primary-700: 88 28 135;
+      --c-primary-800: 71 19 110;
+      --c-primary-900: 54 14 84;
+      --c-primary-950: 30 8 48;
 
       /* Secondary Gradient Companion (Electric Neon Pink / Magenta) */
       --c-primary-alt-400: 244 114 182;
@@ -310,31 +310,31 @@
       --c-primary-alt-600: 219 39 119;
       --c-primary-alt-700: 190 24 93;
 
-      /* Page & Hero Chrome Tokens (Black, Neon Purple/Pink & White) */
-      --theme-body-bg: #07040c;
-      --theme-dot-color: #2c1545;
-      --theme-accent-color: #c084fc;
-      --theme-scrollbar-thumb: #9333ea;
-      --theme-scrollbar-track: #07040c;
+      /* Page & Hero Chrome Tokens (Black, Dark Prowler Purple, Neon Pink & White) */
+      --theme-body-bg: #050208;
+      --theme-dot-color: #210e38;
+      --theme-accent-color: #7e22ce;
+      --theme-scrollbar-thumb: #6b21a8;
+      --theme-scrollbar-track: #050208;
       --theme-selection-bg: #db2777;
       --theme-focus-ring: #ff2e97;
 
       --theme-header-border: #ff1e8a;
-      --theme-web-bg: linear-gradient(135deg, #090510 0%, #581c87 50%, #ff1e8a 100%);
+      --theme-web-bg: linear-gradient(135deg, #07030c 0%, #3b0764 52%, #ff1e8a 100%);
       --theme-web-border: #ff4da6;
-      --theme-web-shadow: 0 6px 22px rgba(255, 30, 138, 0.45), 0 0 0 1px rgba(192, 132, 252, 0.4);
+      --theme-web-shadow: 0 6px 22px rgba(255, 30, 138, 0.42), 0 0 0 1px rgba(126, 34, 206, 0.5);
       --theme-web-icon-filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
 
       --theme-title-1: #ff2e97;
       --theme-title-2: #ffffff;
       --theme-target-frame: #ff2e97;
-      --theme-target-ribbon-bg: #9333ea;
+      --theme-target-ribbon-bg: #581c87;
       --theme-target-ribbon-text: #ffffff;
       --theme-saving-label: #f472b6;
       --theme-pin-accent: #ff2e97;
-      --theme-progress-bg: linear-gradient(90deg, #7e22ce 0%, #ff1e8a 62%, #ffffff 100%);
-      --theme-glow-a: rgba(147, 51, 234, 0.48);
-      --theme-glow-b: rgba(255, 30, 138, 0.46);
+      --theme-progress-bg: linear-gradient(90deg, #4c1d95 0%, #7e22ce 42%, #ff1e8a 78%, #ffffff 100%);
+      --theme-glow-a: rgba(88, 28, 135, 0.6);
+      --theme-glow-b: rgba(255, 30, 138, 0.44);
 
       accent-color: var(--theme-accent-color);
       scrollbar-color: var(--theme-scrollbar-thumb) var(--theme-scrollbar-track);
@@ -5283,10 +5283,10 @@
       prowler: {
         id: 'prowler',
         name: 'Miles Prowler',
-        subtitle: 'Earth-42 Prowler • Black, Neon Purple/Pink & White',
+        subtitle: 'Earth-42 Prowler • Black, Dark Purple, Neon Pink & White',
         icon: '🐾',
-        swatches: ['#090510', '#a855f7', '#ff1e8a', '#ffffff'],
-        confetti: ['#ff1e8a', '#a855f7', '#ffffff', '#e879f9', '#090510']
+        swatches: ['#050208', '#6b21a8', '#ff1e8a', '#ffffff'],
+        confetti: ['#ff1e8a', '#6b21a8', '#7e22ce', '#ffffff', '#050208']
       }
     };
     var currentHeroTheme = (function() {
